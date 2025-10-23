@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Наследственное право – Профзащита</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="secondary-page">
+  <!-- Simplified top bar with contact details only -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="top-center">
+        <span>8&nbsp;(916)&nbsp;859‑76‑54</span>
+        <span>|</span>
+        <a href="mailto:profzashchita@internet.ru">profzashchita@internet.ru</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <img src="logo_final.png" alt="Профзащита логотип">
+        <div class="logo-text">
+          <span class="small-tagline">Адвокатская палата&nbsp;гор.&nbsp;Москва</span>
+          <a href="index.html">Профзащита</a>
+          <!-- Убрана подпись "Коллегия адвокатов" -->
+        </div>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="about.html">О коллегии</a></li>
+          <li><a href="services.html">Услуги</a></li>
+          <li><a href="cases.html">Кейсы</a></li>
+          <li><a href="faq.html">Вопросы и ответы</a></li>
+          <li><a href="consultation.html">Консультация</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+      </nav>
+      <a href="contacts.html#request-form" class="btn-primary">Получить консультацию</a>
+    </div>
+  </header>
+  <section class="hero hero-secondary">
+    <div class="container">
+      <h1>Наследственное право</h1>
+      <p>Решение наследственных вопросов и защита прав наследников.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <h2>Наследственные вопросы</h2>
+      <div class="service-details">
+        <p>Мы берём на себя решение всех нюансов наследственного дела и предлагаем поддержку на каждом этапе. Наши юристы помогут оформить наследство по закону или завещанию, защитят ваши интересы и предотвратят споры между наследниками.</p>
+        <ul>
+          <li>Консультирование по вопросам наследования по закону и по завещанию</li>
+          <li>Составление, изменение и отмена завещаний</li>
+          <li>Оспаривание завещаний и восстановление срока принятия наследства</li>
+          <li>Сопровождение нотариальных процедур и сбор необходимых документов</li>
+          <li>Представительство наследников в судах и раздел наследственного имущества</li>
+          <li>Определение долей в наследстве и защита прав наследников</li>
+        </ul>
+        <p>Своевременное обращение к юристу позволяет избежать ошибок и нарушений в оформлении наследства, а также минимизировать конфликты между наследниками.</p>
+      </div>
+      <div class="pricing-section">
+        <h2>Стоимость услуг</h2>
+        <p>Стоимость услуг определяется индивидуально и зависит от сложности наследственного спора. Ниже приведены ориентировочные цены.</p>
+        <table class="pricing-table">
+          <thead>
+            <tr><th>Услуги</th><th>Стоимость</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Устная консультация по наследственным вопросам</td><td>5&nbsp;000 ₽</td></tr>
+            <tr><td>Составление завещания</td><td>от 10&nbsp;000 ₽</td></tr>
+            <tr><td>Подготовка и подача искового заявления о признании наследства</td><td>от 35&nbsp;000 ₽</td></tr>
+            <tr><td>Представительство в суде по наследственному спору</td><td>от 40&nbsp;000 ₽</td></tr>
+            <tr><td>Оспаривание завещания</td><td>от 50&nbsp;000 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Коллегия адвокатов «Профзащита»</p>
+      <p>Телефон: 8&nbsp;(916)&nbsp;859‑76‑54 | Email: <a href="mailto:profzashchita@internet.ru">profzashchita@internet.ru</a> | Москва, ул. Дегунинский&nbsp;проспект&nbsp;1к2, офис&nbsp;303</p>
+      <p><a href="privacy.html">Политика конфиденциальности</a> | <a href="consent.html">Согласие на обработку персональных данных</a></p>
+    </div>
+  </footer>
+
+  <!-- Floating chat button and overlay for quick questions -->
+  <div id="chat-button" class="chat-button">Задать вопрос</div>
+  <div id="chat-overlay" class="chat-overlay hidden">
+    <div class="chat-form">
+      <h2>Задайте ваш вопрос</h2>
+      <form action="mail.php" method="post" class="chat-form-content">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Ваш телефон" required>
+        <textarea name="message" placeholder="Ваш вопрос"></textarea>
+        <button type="submit" class="btn-primary">Отправить</button>
+      </form>
+      <button id="chat-close" class="chat-close">×</button>
+    </div>
+  </div>
+
+  <script>
+    // Toggle chat overlay when button is clicked. This script is shared across pages.
+    document.addEventListener('DOMContentLoaded', function() {
+      var chatBtn = document.getElementById('chat-button');
+      var chatOverlay = document.getElementById('chat-overlay');
+      var chatClose = document.getElementById('chat-close');
+      chatBtn.addEventListener('click', function() {
+        chatOverlay.classList.toggle('hidden');
+      });
+      chatClose.addEventListener('click', function() {
+        chatOverlay.classList.add('hidden');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,1050 @@
+/* Base page styles */
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  background-color: #FFFFFF;
+  color: #333333;
+  line-height: 1.6;
+}
+
+/*
+ * Apply the golden crest motif to all secondary pages (everything except the home page).
+ * The full-page background will display the crest stretched to cover the viewport.
+ * Content sections retain their own backgrounds for readability.
+ */
+body.secondary-page {
+  background-image: url('images/crest.jpg');
+  /* Ensure the entire crest is visible on the page without cropping */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center top;
+
+  /* Lighten the golden crest so that content remains readable on secondary pages */
+  background-color: rgba(255, 255, 255, 0.9);
+  background-blend-mode: lighten;
+}
+
+/*------------------------------------------------------
+ * Hero section on the home page with contact form
+ * Layout inspired by the provided example: left column with call to action,
+ * right column contains a short form for quick enquiries.
+ */
+.hero-form {
+  background-image: url('images/section1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Light overlay on photographic background for readability */
+  background-color: rgba(255, 255, 255, 0.5);
+  background-blend-mode: lighten;
+  padding: 100px 0;
+  color: #333333;
+}
+
+.hero-form-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-form-left {
+  flex: 1 1 50%;
+  min-width: 300px;
+}
+
+.hero-form-left h1 {
+  font-size: 36px;
+  color: #D4AF37;
+  margin-bottom: 10px;
+}
+
+.hero-form-left h2 {
+  font-size: 28px;
+  color: #333333;
+  margin-bottom: 10px;
+}
+
+.hero-form-left p {
+  font-size: 16px;
+  color: #333333;
+}
+
+.hero-form-right {
+  flex: 1 1 40%;
+  min-width: 300px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.hero-form-right h2 {
+  font-size: 24px;
+  color: #D4AF37;
+  margin-bottom: 15px;
+}
+
+.hero-form-right form input,
+.hero-form-right form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.hero-form-right form textarea {
+  height: 80px;
+  /* Prevent resizing of the enquiry text area */
+  resize: none;
+}
+
+.hero-form-right form button {
+  width: 100%;
+}
+
+.hero-form-right p {
+  font-size: 12px;
+  color: #666666;
+  margin-top: 10px;
+}
+
+/* Contact page hero without crest background */
+.hero-contact {
+  padding: 80px 0;
+  text-align: center;
+  background: #F9F9F9;
+}
+
+.hero-contact h1 {
+  font-size: 32px;
+  color: #333333;
+}
+
+.hero-contact p {
+  font-size: 16px;
+  color: #666666;
+}
+
+/* On secondary pages overlay each content section with a translucent white background so
+   the crest motif does not interfere with readability */
+/* Ensure hero containers on secondary pages remain clear and legible */
+/* On secondary pages the hero text sits directly on the crest background.
+   Remove the solid white overlay so the emblem remains fully visible.
+   We retain padding for spacing but omit the background and border radius. */
+.secondary-page .hero-secondary .container {
+  background: transparent;
+  padding: 40px;
+  border-radius: 0;
+  display: inline-block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------- */
+/*  Top bar                                                          */
+/*
+   The top bar appears above the main header on every page. It
+   contains a short tagline and the key contact details. It is fixed
+   at the top of the viewport, ensuring visitors can always see and
+   access your phone number and email even when scrolling down the
+   page.  The color scheme follows the corporate palette: a dark
+   blue background (#0E1A2B) with golden highlights on hover.
+*/
+/*
+ * Top bar
+ *
+ * The top bar floats above all page content and remains visible while
+ * scrolling.  It displays the primary contact details (phone and
+ * email) centred within the viewport.  We use a pale grey
+ * background similar to the reference design and fix the bar to the
+ * top of the viewport so visitors always have quick access to your
+ * phone number and email.  The bar spans the full width of the
+ * viewport and appears on all pages.
+ */
+.top-bar {
+  background-color: #F7F7F7;
+  color: #333333;
+  font-size: 12px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: 1px solid #E5E5E5;
+}
+.top-bar .container {
+  /* Divide the top bar into three equal columns: left, center and right.
+     This allows the contact details to be centred while the tagline
+     sits on the left and an empty placeholder sits on the right.
+     The equal flex values ensure the centre content remains centred
+     within the viewport regardless of the width of the other columns. */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 0;
+  gap: 10px;
+}
+
+/* Flex children of the top bar */
+.top-bar .top-left,
+.top-bar .top-center,
+.top-bar .top-right {
+  flex: 1;
+}
+/* Left column: tagline on dark background */
+/* Hide the left column in the top bar. The tagline has been removed */
+.top-bar .top-left {
+  display: none;
+}
+
+/* Center column: contact details are centred */
+.top-bar .top-center {
+  text-align: center;
+}
+/* Contact links in the top bar use a dark colour to contrast with the pale background */
+.top-bar .top-center a {
+  color: #333333;
+  text-decoration: none;
+  font-weight: 500;
+}
+.top-bar .top-center a:hover {
+  color: #D4AF37;
+}
+
+/* Right column: reserved for future content; currently empty */
+.top-bar .top-right {
+  text-align: right;
+}
+
+/* Header */
+.site-header {
+  /* main header sits below the top bar and stays visible while scrolling */
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  /* offset by the height of the top bar */
+  top: 32px;
+  z-index: 990;
+}
+
+/* Logo wrapper contains the emblem and a text block */
+.site-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Container for company name and tagline stacked vertically */
+.site-header .logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.site-header .logo img {
+  height: 36px;
+  width: auto;
+  /* Show the shield logo with its original colors. Using normal blend mode
+     ensures the emblem is fully visible on a light header background. */
+  mix-blend-mode: normal;
+}
+
+.site-header .logo a {
+  color: #D4AF37;
+  font-size: 24px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Tagline appears below the company name inside the logo-text container */
+.site-header .logo .tagline {
+  /* Hide the tagline below the company name as per the new design */
+  display: none;
+}
+
+/* Additional small tagline for the Moscow bar association */
+.site-header .logo .small-tagline {
+  font-size: 10px;
+  color: #666666;
+  font-weight: 500;
+  line-height: 1;
+  /* Slight spacing below the top of the logo-text block */
+  margin-bottom: 2px;
+}
+
+/* Header contacts (phone and email) */
+.header-contacts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #333333;
+  margin-left: auto;
+  margin-right: 20px;
+}
+.header-contacts a {
+  color: #333333;
+  text-decoration: none;
+}
+.header-contacts a:hover {
+  text-decoration: underline;
+}
+
+.main-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  color: #333333;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.main-nav a:hover {
+  color: #D4AF37;
+}
+
+/* Primary button */
+.btn-primary {
+  background: #D4AF37;
+  color: #0E1A2B;
+  padding: 10px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: #B38E2E;
+}
+
+/* Secondary button (for call actions) */
+.btn-secondary {
+  background: #0E1A2B;
+  color: #FFFFFF;
+  padding: 10px 20px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background: #1C3454;
+}
+
+/* Position consultation button slightly lower than nav items */
+.site-header .btn-primary {
+  margin-top: 20px;
+}
+
+/* Wrap call-to-action buttons in the header. Space them evenly */
+.cta-header-buttons {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 0;
+}
+
+/* Hero section */
+.hero {
+  padding: 100px 0;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #333333;
+}
+
+/* Home page hero with law-themed illustration */
+.hero-home {
+  background-image: url('images/hero-home.png');
+}
+
+/*
+ * Home page hero section backgrounds
+ * Each section on the home page can specify its own background via these classes.
+ */
+.hero-section1 {
+  /* Moscow City Court photo for the first section on the home page */
+  background-image: url('images/section1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Apply a translucent white overlay so the dark text remains legible */
+  background-color: rgba(255, 255, 255, 0.5);
+  background-blend-mode: lighten;
+  /* Use dark text to contrast with the lighter image */
+  color: #333333;
+}
+
+/* Services overview background */
+.section-bg2 {
+  /* Legal still life (gavel, scales, books) for the second home section */
+  background-image: url('images/section2.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 80px 0;
+  /* Light overlay for readability */
+  background-color: rgba(255, 255, 255, 0.5);
+  background-blend-mode: lighten;
+}
+
+/* Advantages background: reuse hero-home illustration for variety */
+.section-bg3 {
+  /* Lady Justice statue for the third home section */
+  background-image: url('images/section3.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 80px 0;
+  /* Light overlay for readability */
+  background-color: rgba(255, 255, 255, 0.5);
+  background-blend-mode: lighten;
+}
+
+/* Provide a translucent white backdrop for text within image-based sections */
+.section-bg2 .container,
+.section-bg3 .container {
+  /* Stronger opacity to mask underlying photographic text */
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 40px;
+}
+
+/* Secondary pages hero with crest motif */
+/* Secondary pages hero: full crest fills the section */
+/* Secondary page hero sections should allow the underlying crest to show through.
+   Remove the solid background so the page-wide background image remains visible. */
+.hero-secondary {
+  background: transparent;
+  background-image: none;
+  background-size: auto;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero .container {
+  /* Stronger opacity to mask any underlying text or patterns */
+  background: rgba(255, 255, 255, 0.97);
+  padding: 40px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* Override the default hero container styling for secondary pages.
+   On pages with the crest background the hero container should be transparent
+   so the crest remains visible behind the heading text. */
+.hero-secondary .container {
+  background: transparent;
+  border-radius: 0;
+  padding: 40px;
+  display: inline-block;
+}
+
+.hero h1 {
+  color: #333333;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  color: #333333;
+}
+
+/* Section styles */
+.section {
+  padding: 60px 0;
+}
+
+.section h2 {
+  color: #D4AF37;
+  font-size: 32px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Services */
+.services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.service-item {
+  background: #F9F9F9;
+  border: 1px solid #E0E0E0;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+}
+
+.service-item h3 {
+  color: #D4AF37;
+  margin-bottom: 10px;
+}
+
+.service-item p {
+  color: #333333;
+  font-size: 14px;
+}
+
+/* Services links list for the services page categories */
+.services-links {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.services-links li {
+}
+
+.services-links a {
+  display: block;
+  background: #F9F9F9;
+  border: 1px solid #E0E0E0;
+  padding: 20px;
+  border-radius: 8px;
+  width: 280px;
+  text-align: center;
+  color: #D4AF37;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.services-links a:hover {
+  background: #FFF9E6;
+}
+
+/*
+ * Accordion styles used on the services page. Each major service category
+ * is represented as a <details> element. The summary acts as the title of
+ * the category; clicking it toggles the visibility of the list of
+ * subservices. Lists of links are indented and separated for clarity.
+ */
+.services-accordion {
+  margin-top: 20px;
+}
+
+.services-accordion details {
+  margin-bottom: 12px;
+  border: 1px solid #E5E5E5;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.services-accordion summary {
+  padding: 14px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: #F5F5F5;
+  list-style: none;
+}
+
+.services-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.services-accordion summary:hover {
+  background-color: #EEEEEE;
+}
+
+.services-accordion ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 18px 16px;
+}
+
+.services-accordion ul li {
+  margin: 6px 0;
+}
+
+.services-accordion ul li a {
+  color: #0E1A2B;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.services-accordion ul li a:hover {
+  text-decoration: underline;
+  color: #D4AF37;
+}
+
+/* FAQ styles */
+.faq-item {
+  /* For the old FAQ format we simply stacked question and answer. */
+  margin-bottom: 20px;
+}
+
+/* Styles for interactive FAQ using <details> */
+details {
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  background: #F9F9F9;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+}
+
+details summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 18px;
+  color: #D4AF37;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::after {
+  content: '+';
+  font-size: 20px;
+  color: #D4AF37;
+}
+
+details[open] summary::after {
+  content: '−';
+}
+
+details p {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  color: #333333;
+}
+
+/* Hide the old FAQ headings and paragraphs when using details */
+.faq-item h3,
+.faq-item p {
+  display: none;
+}
+
+/* Advantages */
+.advantages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.advantage-item {
+  background: #F9F9F9;
+  border: 1px solid #E0E0E0;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  text-align: center;
+}
+
+.advantage-item h3 {
+  color: #D4AF37;
+  margin-bottom: 10px;
+}
+
+.advantage-item p {
+  color: #333333;
+  font-size: 14px;
+}
+
+/* Team cards layout */
+.team-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.team-card {
+  background: #F9F9F9;
+  border: 1px solid #E5E5E5;
+  border-radius: 8px;
+  padding: 20px;
+  width: 300px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.team-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.team-card h3 {
+  margin: 10px 0 5px;
+  color: #D4AF37;
+  font-size: 20px;
+}
+
+.team-card .position {
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 5px;
+}
+
+.team-card .specialization,
+.team-card .experience,
+.team-card .education,
+.team-card .reg-number {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #666666;
+}
+
+/* Footer */
+.site-footer {
+  background: #F9F9F9;
+  padding: 30px 0;
+  text-align: center;
+  color: #333333;
+  font-size: 14px;
+}
+
+.site-footer a {
+  color: #D4AF37;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Form styling */
+form input,
+form textarea {
+  padding: 10px;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #333333;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #888888;
+}
+
+/* Map container style */
+.map-container iframe {
+  width: 100%;
+  border: none;
+}
+
+/*------------------------------------------------------
+ * Form behaviour
+ * Disable textarea resizing globally so users cannot drag the corner
+ */
+form textarea {
+  resize: none;
+}
+
+/* -----------------------------------------------------
+ * Counters section on the home page hero
+ * Displays key statistics about the firm (years of practice, cases, clients).
+ */
+.counters-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.counters {
+  display: flex;
+  gap: 40px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.counter-item {
+  text-align: center;
+}
+
+.counter-item .counter-number {
+  font-size: 36px;
+  font-weight: bold;
+  color: #D4AF37;
+}
+
+.counter-item .counter-label {
+  display: block;
+  margin-top: 5px;
+  color: #333333;
+  font-size: 14px;
+}
+
+/* CTA block appearing after the hero on all pages */
+.cta-block {
+  background: #F7F7F7;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.cta-block h2 {
+  color: #D4AF37;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.cta-block p {
+  font-size: 16px;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+.cta-block .cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  align-items: center;
+}
+
+.cta-block .cta-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Social icons in the CTA block */
+.cta-block .social-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0E1A2B;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.cta-block .social-icon:hover {
+  background: #1C3454;
+}
+
+/* Breadcrumbs navigation for internal pages */
+.breadcrumbs {
+  background: #F7F7F7;
+  border-bottom: 1px solid #E5E5E5;
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.breadcrumbs .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.breadcrumbs a {
+  color: #0E1A2B;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+  color: #D4AF37;
+}
+
+/* Floating chat button and overlay for quick questions */
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #D4AF37;
+  color: #0E1A2B;
+  padding: 14px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
+}
+
+.chat-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+.chat-overlay.hidden {
+  display: none;
+}
+
+.chat-form {
+  background: #FFFFFF;
+  padding: 20px;
+  border-radius: 8px;
+  width: 320px;
+  max-width: 90%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.chat-form h2 {
+  color: #D4AF37;
+  margin-top: 0;
+  font-size: 20px;
+}
+
+/* Cookie consent banner */
+.cookie-banner {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #F7F7F7;
+  border-top: 1px solid #E5E5E5;
+  padding: 10px;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  z-index: 2000;
+}
+
+.cookie-banner button {
+  background: #D4AF37;
+  color: #0E1A2B;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.chat-form-content input,
+.chat-form-content textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #CCCCCC;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #333333;
+  box-sizing: border-box;
+}
+
+.chat-form-content textarea {
+  height: 80px;
+  resize: none;
+}
+
+.chat-form-content button {
+  width: 100%;
+}
+
+.chat-close {
+  background: #D4AF37;
+  color: #0E1A2B;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+}
+
+/* Pricing table styles */
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+.price-table th,
+.price-table td {
+  border: 1px solid #E0E0E0;
+  padding: 12px 15px;
+  text-align: left;
+}
+.price-table th {
+  background: #F9F9F9;
+  color: #333333;
+  font-weight: bold;
+}
+.price-table tr:nth-child(even) {
+  background: #FBFBFB;
+}
+.price-table tr:hover {
+  background: #FFF5E5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .site-header .logo,
+  .site-header .main-nav,
+  .site-header .header-contacts,
+  .site-header .btn-primary {
+    margin-bottom: 10px;
+  }
+  .main-nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-form-container,
+  .counters {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-form-left,
+  .hero-form-right {
+    width: 100%;
+  }
+  .counters {
+    gap: 20px;
+  }
+}
